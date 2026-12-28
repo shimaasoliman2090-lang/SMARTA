@@ -1,0 +1,12 @@
+{
+ "name": "smart-assist",
+ "version": "1.0.0",
+ "private": true,
+ "dependencies": {
+  "@capacitor/core": "^6",
+  "@capacitor/cli": "^6",
+  "@capacitor/android": "^6",
+  "@capacitor/local-notifications": "^6",
+  "@capacitor-community/speech-recognition": "^6"
+ }
+}
