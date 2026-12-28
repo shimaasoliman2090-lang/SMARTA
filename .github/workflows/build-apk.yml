@@ -1,1 +1,28 @@
-
+name: build-apk
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 20}
+      - uses: actions/setup-java@v4
+        with: {distribution: temurin, java-version: 17}
+      - name: test and build
+        run: |
+          if [ -f smart-assist-project.zip ]; then unzip -o smart-assist-project.zip; cd smart-assist; fi
+          node --test tests/app.test.js
+          npm install
+          npx cap add android
+          bash setup-android.sh
+          npx cap sync android
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          cp app/build/outputs/apk/debug/app-debug.apk "$GITHUB_WORKSPACE/out/"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: smart-assist-apk
+          path: out/app-debug.apk
